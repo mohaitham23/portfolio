@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mohamed Haitham — Data analysis, Python, and sports data portfolio. Last year of an AI and Data Science degree at Zagazig University.">
+  <meta name="theme-color" content="#132440">
+  <title>Mohamed Haitham — Data Analysis &amp; Python Portfolio</title>
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("portfolio-theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+        var savedLang = localStorage.getItem("portfolio-lang");
+        if (savedLang === "ar" || savedLang === "en") {
+          document.documentElement.setAttribute("lang", savedLang);
+          document.documentElement.setAttribute("dir", savedLang === "ar" ? "rtl" : "ltr");
+        }
+      } catch (e) {
+        // Storage unavailable
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skipLink">Skip to main content</a>
+
+  <!-- Ambient particle canvas, radial glows & desktop pointer spotlight -->
+  <div class="ambient-bg" aria-hidden="true">
+    <canvas id="particle-canvas"></canvas>
+    <div class="ambient-orb ambient-orb--one"></div>
+    <div class="ambient-orb ambient-orb--two"></div>
+    <div class="ambient-spotlight"></div>
+  </div>
+  <div class="cursor-accent" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header" id="top">
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="Mohamed Haitham, go to top">
+        <span class="brand-code" dir="ltr">&lt;Mohamed/&gt;</span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation" data-i18n-aria="navAria">
+        <ul class="nav-list">
+          <li><a class="nav-link is-active" href="#home" data-section="home" data-i18n="nav.home" aria-current="location">Home</a></li>
+          <li><a class="nav-link" href="#about" data-section="about" data-i18n="nav.about">About</a></li>
+          <li><a class="nav-link" href="#education" data-section="education" data-i18n="nav.education">Education</a></li>
+          <li><a class="nav-link" href="#experience" data-section="experience" data-i18n="nav.experience">Experience</a></li>
+          <li><a class="nav-link" href="#skills" data-section="skills" data-i18n="nav.skills">Skills</a></li>
+          <li><a class="nav-link" href="#projects" data-section="projects" data-i18n="nav.projects">Projects</a></li>
+          <li><a class="nav-link" href="#testimonials" data-section="testimonials" data-i18n="nav.testimonials">Testimonials</a></li>
+          <li><a class="nav-link" href="#services" data-section="services" data-i18n="nav.services">Services</a></li>
+          <li><a class="nav-link" href="#feedback" data-section="feedback" data-i18n="nav.feedback">Feedback</a></li>
+          <li><a class="nav-link" href="#contact" data-section="contact" data-i18n="nav.contact">Get in touch</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button
+          type="button"
+          class="ctrl-btn"
+          id="lang-toggle"
+          aria-label="Switch language to Arabic"
+          aria-pressed="false"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M2 12h20"></path>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span id="lang-label">العربية</span>
+        </button>
+
+        <button
+          type="button"
+          class="ctrl-btn ctrl-btn--icon"
+          id="theme-toggle"
+          aria-label="Switch to light theme"
+          aria-pressed="false"
+        >
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="ctrl-btn ctrl-btn--icon menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Open navigation menu"
+        >
+          <span class="menu-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. Home -->
+    <section class="hero-section" id="home" aria-labelledby="home-title">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <p class="hero-greeting" data-i18n="home.greeting">Hello, I'm</p>
+          <h1 class="hero-title" id="home-title">
+            <span class="hero-first" data-i18n="home.firstName">Mohamed</span>
+            <span class="hero-last gradient-text" data-i18n="home.lastName">Haitham</span>
+          </h1>
+
+          <div class="hero-role-row" aria-live="polite">
+            <span class="typing-text" id="typing-role" data-i18n="home.subtitleRole">Data Analyst &amp; Python</span><span class="typing-caret" aria-hidden="true"></span>
+          </div>
+
+          <p class="hero-subtitle" data-i18n="home.subtitle">
+            Data analysis, Python, and a growing interest in sports data. Last year of an AI and Data Science degree at Zagazig University.
+          </p>
+
+          <div class="hero-copy">
+            <p data-i18n="home.p1">
+              Most of what I do is the part of a project nobody photographs: duplicated rows, dates in three formats, a column that does not add up because someone typed a zero twice. I fix that, then say what the data can and cannot answer, then draw the two or three charts that make the point. You get a short note on what I changed and why, so you can stand behind the numbers later.
+            </p>
+            <p data-i18n="home.p2">
+              Sports data is where I want to end up. Match and player numbers, the kind of analysis that settles an argument after a game.
+            </p>
+            <p class="hero-now" data-i18n="home.p3">
+              Right now: finishing the degree, building my graduation project, taking small analysis jobs on the side.
+            </p>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-gradient" href="#contact">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
+                <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>
+                <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path>
+                <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>
+              </svg>
+              <span data-i18n="home.ctaHire">Hire me</span>
+            </a>
+            <a class="btn btn-glow-outline" href="#projects">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+              <span data-i18n="home.ctaWork">See my work</span>
+            </a>
+          </div>
+
+          <div class="hero-socials" aria-label="Social profiles" data-i18n-aria="home.socialsAria">
+            <a class="social-square" href="https://www.linkedin.com/in/mohameddhaitham" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+              </svg>
+            </a>
+            <a class="social-square" href="https://github.com/mohaitham23" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+                <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="portrait-orbit">
+            <div class="portrait-ring">
+              <img
+                class="portrait-img"
+                src="assets/mohamed-haitham.jpg"
+                alt="Portrait of Mohamed Haitham"
+                data-i18n-alt="portraitAlt"
+                width="360"
+                height="360"
+              >
+            </div>
+
+            <span class="orbit-badge orbit-badge--top" aria-hidden="true" dir="ltr">Python</span>
+            <span class="orbit-badge orbit-badge--right" aria-hidden="true" dir="ltr">Machine Learning</span>
+            <span class="orbit-badge orbit-badge--bottom" aria-hidden="true" dir="ltr">Sports Analysis</span>
+            <span class="orbit-badge orbit-badge--left" aria-hidden="true" dir="ltr">EDA</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title" id="about-title" data-i18n="about.title">About</h2>
+          <div class="section-bar" aria-hidden="true"></div>
+        </div>
+
+        <div class="about-grid">
+          <article class="glass-card reveal">
+            <p data-i18n="about.p1">
+              For a long time I assumed the interesting part of data work was the model. It is not. On ENERWISE, a four-person project on building energy use, what decided whether the analysis was right was a set of decisions about rows: what to drop, what to fill, what to leave broken and say so. I spent most of my time there, and I would do it again.
+            </p>
+            <p data-i18n="about.p2">
+              I am 21, I live in Zagazig, and I am in my final year of AI and Data Science at Zagazig University. Python is where I work: pandas and NumPy for cleaning and shaping, matplotlib and seaborn for the visuals, scikit-learn when a model is actually the right answer, which is less often than people expect.
+            </p>
+          </article>
+
+          <article class="glass-card glass-card--accent reveal">
+            <p data-i18n="about.p3">
+              Football is the reason I care about this. I watch it, I play it, and I would rather argue about a match with numbers than without them. Sports data is the direction: match and player analysis, done with the same care I would give any other dataset, and with the limits written down.
+            </p>
+            <p data-i18n="about.p4">
+              I played on the college basketball team too. We came third at university level last year. That is the whole of my sporting record and I am keeping it.
+            </p>
+            <div class="about-cv-actions">
+              <a class="btn btn-glass" href="assets/Mohamed-Haitham-CV.pdf" target="_blank" rel="noopener noreferrer" data-cv-action="view">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                </svg>
+                <span data-i18n="home.viewCv">View CV</span>
+              </a>
+              <a class="btn btn-glass" href="assets/Mohamed-Haitham-CV.pdf" download="Mohamed-Haitham-CV.pdf" data-cv-action="download">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span data-i18n="home.downloadCv">Download CV</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Education -->
+    <section class="section" id="education" aria-labelledby="education-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title" id="education-title" data-i18n="education.title">Education</h2>
+          <div class="section-bar" aria-hidden="true"></div>
+        </div>
+
+        <article class="glass-card degree-banner reveal">
+          <div class="degree-top">
+            <span class="glow-badge" data-i18n="education.degreeBadge">2023 – 2027 (Expected)</span>
+            <h3 class="card-heading" data-i18n="education.degreeTitle">BSc in Artificial Intelligence and Data Science</h3>
+          </div>
+          <p class="degree-meta" data-i18n="education.degreeMeta">
+            Faculty of Computers and Information, Zagazig University. Final year, expected to graduate in 2027.
+          </p>
+        </article>
+
+        <div class="edu-grid">
+          <article class="glass-card reveal">
+            <h3 class="card-heading" data-i18n="education.coreTitle">The courses that shaped how I work</h3>
+            <ul class="pill-tags">
+              <li class="pill-tag" data-i18n="education.core.0">Statistics</li>
+              <li class="pill-tag" data-i18n="education.core.1">Data mining and predictive analytics</li>
+              <li class="pill-tag" data-i18n="education.core.2">Machine learning</li>
+              <li class="pill-tag" data-i18n="education.core.3">Computational intelligence and neural networks</li>
+              <li class="pill-tag" data-i18n="education.core.4">Data science and exploratory data analysis</li>
+              <li class="pill-tag" data-i18n="education.core.5">Numerical analysis</li>
+              <li class="pill-tag" data-i18n="education.core.6">Operations research</li>
+              <li class="pill-tag" data-i18n="education.core.7">Natural language processing</li>
+              <li class="pill-tag" data-i18n="education.core.8">Big data</li>
+              <li class="pill-tag" data-i18n="education.core.9">High performance computing</li>
+              <li class="pill-tag" data-i18n="education.core.10">Distributed algorithms</li>
+            </ul>
+          </article>
+
+          <article class="glass-card reveal">
+            <h3 class="card-heading" data-i18n="education.restTitle">The rest of the degree</h3>
+            <ul class="pill-tags">
+              <li class="pill-tag" data-i18n="education.rest.0">Data structures</li>
+              <li class="pill-tag" data-i18n="education.rest.1">Databases</li>
+              <li class="pill-tag" data-i18n="education.rest.2">Operating systems</li>
+              <li class="pill-tag" data-i18n="education.rest.3">Computer networks</li>
+              <li class="pill-tag" data-i18n="education.rest.4">Software engineering</li>
+              <li class="pill-tag" data-i18n="education.rest.5">Cloud computing</li>
+              <li class="pill-tag" data-i18n="education.rest.6">IoT</li>
+              <li class="pill-tag" data-i18n="education.rest.7">Cybersecurity and encryption</li>
+            </ul>
+          </article>
+
+          <article class="glass-card glass-card--wide training-card reveal">
+            <div class="training-content">
+              <h3 class="card-heading" data-i18n="education.trainingTitle">Training outside the degree</h3>
+              <ul class="training-list">
+                <li data-i18n="education.training.0">
+                  National Telecommunication Institute (NTI), machine learning and data analysis, 2026. A Ministry of Communications grant, three days a week, ending in a four-person team project presented at the program showcase.
+                </li>
+                <li data-i18n="education.training.1">
+                  ALX AI Career Essentials (AiCE), eight weeks. Certificate issued 24 September 2024.
+                </li>
+                <li data-i18n="education.training.2">
+                  Cisco academy courses in C++ programming and Python programming.
+                </li>
+              </ul>
+            </div>
+
+            <figure class="cert-card">
+              <a class="cert-thumb" href="assets/alx-aice-certificate.jpg" target="_blank" rel="noopener noreferrer">
+                <img
+                  src="assets/alx-aice-certificate.jpg"
+                  alt="ALX AI Career Essentials Certificate of Achievement issued to Mohamed Haitham on 24 September 2024"
+                  data-i18n-alt="education.certAlt"
+                  width="640"
+                  height="360"
+                  loading="lazy"
+                >
+              </a>
+              <figcaption data-i18n="education.certCaption">
+                ALX AI Career Essentials (AiCE) Certificate — issued 24 September 2024
+              </figcaption>
+            </figure>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Experience -->
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title" id="experience-title" data-i18n="experience.title">Experience</h2>
+          <div class="section-bar" aria-hidden="true"></div>
+          <p class="section-lead" data-i18n="experience.lead">
+            No internship yet. What I have is a training program, a short course, and work I built on my own, so that is what is here.
+          </p>
+        </div>
+
+        <div class="glow-timeline">
+          <article class="timeline-card glass-card reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-top">
+              <h3 class="card-heading" data-i18n="experience.items.0.title">Machine learning and data analysis trainee, NTI, 2026</h3>
+              <span class="glow-badge" data-i18n="experience.items.0.meta">2026</span>
+            </div>
+            <p data-i18n="experience.items.0.body">
+              Three days a week on a Ministry of Communications grant, covering the path from a raw file to a presented result: statistics, preparation, model training, evaluation. The capstone was ENERWISE, our energy project. I wrote the first working version alone, handed the structure to the group when the team formed, and kept the data side: cleaning the readings, preprocessing them, and building the visualizations the final presentation used. We presented it at the showcase and answered the reviewers' questions on the analysis.
+            </p>
+          </article>
+
+          <article class="timeline-card glass-card reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-top">
+              <h3 class="card-heading" data-i18n="experience.items.1.title">AI Career Essentials, ALX, 2024</h3>
+              <span class="glow-badge" data-i18n="experience.items.1.meta">2024</span>
+            </div>
+            <p data-i18n="experience.items.1.body">
+              Eight weeks on applying AI tools to real work: prompt design, AI-assisted research, and the line between where these tools help and where they mislead. Certificate issued 24 September 2024.
+            </p>
+          </article>
+
+          <article class="timeline-card glass-card reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-top">
+              <h3 class="card-heading" data-i18n="experience.items.2.title">Project work of my own</h3>
+              <span class="glow-badge" data-i18n="experience.items.2.meta">Ongoing</span>
+            </div>
+            <p data-i18n="experience.items.2.body">
+              Ongoing. Everything under Projects on this page that no course asked me to build. That section says what each one is and how finished it is.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Skills -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title" id="skills-title" data-i18n="skills.title">Skills</h2>
+          <div class="section-bar" aria-hidden="true"></div>
+          <p class="section-lead" data-i18n="skills.lead">
+            Grouped by what I actually reach for.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="glass-card skill-card reveal">
+            <div class="skill-head">
+              <span class="icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 3v18h18"></path>
+                  <path d="m19 9-5 5-4-4-3 3"></path>
+                </svg>
+              </span>
+              <h3 class="card-heading" data-i18n="skills.groups.0.title">Most days</h3>
+            </div>
+            <p class="skill-desc" data-i18n="skills.groups.0.desc">
+              Python. pandas and NumPy for cleaning and shaping, matplotlib and seaborn for charts, Jupyter Notebook for anything exploratory. Data cleaning and preprocessing, exploratory data analysis, statistics, and writing the result up so someone else can follow it.
+            </p>
+            <div class="skill-bars">
+              <div class="skill-meter" data-progress="90"><div class="skill-meter-top"><span class="skill-label"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg><span data-i18n="skills.groups.0.tags.0">Python</span></span><span class="skill-pct">90%</span></div><div class="skill-bar"><div class="skill-progress" style="--pct: 90%"></div></div></div>
+              <div class="skill-meter" data-progress="88"><div class="skill-meter-top"><span class="skill-label"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M9 21V9"></path></svg><span data-i18n="skills.groups.0.tags.1">pandas &amp; NumPy</span></span><span class="skill-pct">88%</span></div><div class="skill-bar"><div class="skill-progress" style="--pct: 88%"></div></div></div>
+              <div class="skill-meter" data-progress="85"><div class="skill-meter-top"><span class="skill-label"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"></path><path d="m7 14 4-4 4 4 5-5"></path></svg><span data-i18n="skills.groups.0.tags.2">matplotlib &amp; seaborn</span></span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="skill-progress" style="--pct: 85%"></div></div></div>
+              <div class="skill-meter" data-progress="88"><div class="skill-meter-top"><span class="skill-label"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg><span data-i18n="skills.groups.0.tags.3">Jupyter Notebook</span></span><span class="skill-pct">88%</span></div><div class="skill-bar"><div class="skill-progress" style="--pct: 88%"></div></div></div>
+              <div class="skill-meter" data-progress="92"><div class="skill-meter-top"><span class="skill-label"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg><span data-i18n="skills.groups.0.tags.4">Data cleaning &amp; preprocessing</span></span><span class="skill-pct">92%</span></div><div class="skill-bar"><div class="skill-progress" style="--pct: 92%"></div></div></div>
+              <div class="skill-meter" data-progress="88"><div class="skill-meter-top"><span class="skill-label"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><span data-i18n="skills.groups.0.tags.5">Exploratory data analysis</span></span><span class="skill-pct">88%</span></div><div class="skill-bar"><div class="skill-progress" style="--pct: 88%"></div></div></div>
+              <div class="skill-meter" data-progress="82"><div class="skill-meter-top"><span class="skill-label"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6"></path></svg><span data-i18n="skills.groups.0.tags.6">Statistics</span></span><span class="skill-pct">82%</span></div><div class="skill-bar"><div class="skill-progress" style="--pct: 82%"></div></div></div>
+              <div class="skill-meter" data-progress="86"><div class="skill-meter-top"><span class="skill-label"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg><span data-i18n="skills.groups.0.tags.7">Written analysis</span></span><span class="skill-pct">86%</span></div><div class="skill-bar"><div class="skill-progress" style="--pct: 86%"></div></div></div>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card reveal">
+            <div class="skill-head">
+              <span class="icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+                </svg>
+              </span>
+              <h3 class="card-heading" data-i18n="skills.groups.1.title">When the question needs it</h3>
+            </div>
+            <p class="skill-desc" data-i18n="skills.groups.1.desc">
+              scikit-learn for supervised learning and model evaluation, with predictive analytics and the neural networks coursework behind it. Natural language processing at the level of the fundamentals.
+            </p>
+            <div class="skill-bars">
+              <div class="skill-meter" data-progress="78"><div class="skill-meter-top"><span class="skill-label"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path></svg><span data-i18n="skills.groups.1.tags.0">scikit-learn</span></span><span class="skill-pct">78%</span></div><div class="skill-bar"><div class="skill-progress" style="--pct: 78%"></div></div></div>
+              <div class="skill-meter" data-progress="76"><div class="skill-meter-top"><span class="skill-label"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg><span data-i18n="skills.groups.1.tags.1">Supervised learning</span></span><span class="skill-pct">76%</span></div><div class="skill-bar"><div class="skill-progress" style="--pct: 76%"></div></div></div>
+              <div class="skill-meter" data-progress="80"><div class="skill-meter-top"><span class="skill-label"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg><span data-i18n="skills.groups.1.tags.2">Model evaluation</span></span><span class="skill-pct">80%</span></div><div class="skill-bar"><div class="skill-progress" style="--pct: 80%"></div></div></div>
+              <div class="skill-meter" data-progress="75"><div class="skill-meter-top"><span class="skill-label"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg><span data-i18n="skills.groups.1.tags.3">Predictive analytics</span></span><span class="skill-pct">75%</span></div><div class="skill-bar"><div class="skill-progress" style="--pct: 75%"></div></div></div>
+              <div class="skill-meter" data-progress="70"><div class="skill-meter-top"><span class="skill-label"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="2"></circle><circle cx="18" cy="6" r="2"></circle><circle cx="12" cy="18" r="2"></circle><path d="M7.5 7.5 11 16M16.5 7.5 13 16"></path></svg><span data-i18n="skills.groups.1.tags.4">Neural networks</span></span><span class="skill-pct">70%</span></div><div class="skill-bar"><div class="skill-progress" style="--pct: 70%"></div></div></div>
+              <div class="skill-meter" data-progress="68"><div class="skill-meter-top"><span class="skill-label"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg><span data-i18n="skills.groups.1.tags.5">NLP fundamentals</span></span><span class="skill-pct">68%</span></div><div class="skill-bar"><div class="skill-progress" style="--pct: 68%"></div></div></div>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card reveal">
+            <div class="skill-head">
+              <span class="icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="4 17 10 11 4 5"></polyline>
+                  <line x1="12" y1="19" x2="20" y2="19"></line>
+                </svg>
+              </span>
+              <h3 class="card-heading" data-i18n="skills.groups.2.title">The environment around it</h3>
+            </div>
+            <p class="skill-desc" data-i18n="skills.groups.2.desc">
+              Git and GitHub, SQL and relational databases, the Linux command line.
+            </p>
+            <div class="skill-bars">
+              <div class="skill-meter" data-progress="82"><div class="skill-meter-top"><span class="skill-label"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M6 21V9a9 9 0 0 0 9 9"></path></svg><span data-i18n="skills.groups.2.tags.0">Git &amp; GitHub</span></span><span class="skill-pct">82%</span></div><div class="skill-bar"><div class="skill-progress" style="--pct: 82%"></div></div></div>
+              <div class="skill-meter" data-progress="80"><div class="skill-meter-top"><span class="skill-label"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg><span data-i18n="skills.groups.2.tags.1">SQL &amp; relational databases</span></span><span class="skill-pct">80%</span></div><div class="skill-bar"><div class="skill-progress" style="--pct: 80%"></div></div></div>
+              <div class="skill-meter" data-progress="75"><div class="skill-meter-top"><span class="skill-label"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg><span data-i18n="skills.groups.2.tags.2">Linux command line</span></span><span class="skill-pct">75%</span></div><div class="skill-bar"><div class="skill-progress" style="--pct: 75%"></div></div></div>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card reveal">
+            <div class="skill-head">
+              <span class="icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                  <rect x="9" y="9" width="6" height="6"></rect>
+                  <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
+                </svg>
+              </span>
+              <h3 class="card-heading" data-i18n="skills.groups.3.title">From the degree, still standing</h3>
+            </div>
+            <p class="skill-desc" data-i18n="skills.groups.3.desc">
+              C++ and object oriented programming, data structures and algorithms, operating systems, computer networks, distributed systems, high performance computing, cloud fundamentals, big data.
+            </p>
+            <div class="skill-bars">
+              <div class="skill-meter" data-progress="78"><div class="skill-meter-top"><span class="skill-label"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg><span data-i18n="skills.groups.3.tags.0">C++ &amp; OOP</span></span><span class="skill-pct">78%</span></div><div class="skill-bar"><div class="skill-progress" style="--pct: 78%"></div></div></div>
+              <div class="skill-meter" data-progress="78"><div class="skill-meter-top"><span class="skill-label"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg><span data-i18n="skills.groups.3.tags.1">Data structures &amp; algorithms</span></span><span class="skill-pct">78%</span></div><div class="skill-bar"><div class="skill-progress" style="--pct: 78%"></div></div></div>
+              <div class="skill-meter" data-progress="74"><div class="skill-meter-top"><span class="skill-label"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg><span data-i18n="skills.groups.3.tags.2">Operating systems</span></span><span class="skill-pct">74%</span></div><div class="skill-bar"><div class="skill-progress" style="--pct: 74%"></div></div></div>
+              <div class="skill-meter" data-progress="72"><div class="skill-meter-top"><span class="skill-label"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path></svg><span data-i18n="skills.groups.3.tags.3">Computer networks</span></span><span class="skill-pct">72%</span></div><div class="skill-bar"><div class="skill-progress" style="--pct: 72%"></div></div></div>
+              <div class="skill-meter" data-progress="70"><div class="skill-meter-top"><span class="skill-label"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="12" r="2"></circle><circle cx="19" cy="6" r="2"></circle><circle cx="19" cy="18" r="2"></circle><path d="M7 12h10M17 7l-10 4M17 17l-10-4"></path></svg><span data-i18n="skills.groups.3.tags.4">Distributed systems</span></span><span class="skill-pct">70%</span></div><div class="skill-bar"><div class="skill-progress" style="--pct: 70%"></div></div></div>
+              <div class="skill-meter" data-progress="68"><div class="skill-meter-top"><span class="skill-label"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg><span data-i18n="skills.groups.3.tags.5">High performance computing</span></span><span class="skill-pct">68%</span></div><div class="skill-bar"><div class="skill-progress" style="--pct: 68%"></div></div></div>
+              <div class="skill-meter" data-progress="70"><div class="skill-meter-top"><span class="skill-label"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg><span data-i18n="skills.groups.3.tags.6">Cloud fundamentals</span></span><span class="skill-pct">70%</span></div><div class="skill-bar"><div class="skill-progress" style="--pct: 70%"></div></div></div>
+              <div class="skill-meter" data-progress="72"><div class="skill-meter-top"><span class="skill-label"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg><span data-i18n="skills.groups.3.tags.7">Big data</span></span><span class="skill-pct">72%</span></div><div class="skill-bar"><div class="skill-progress" style="--pct: 72%"></div></div></div>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card glass-card--wide reveal">
+            <div class="skill-head">
+              <span class="icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                  <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                  <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                  <line x1="12" y1="20" x2="12.01" y2="20"></line>
+                </svg>
+              </span>
+              <h3 class="card-heading" data-i18n="skills.groups.4.title">IoT</h3>
+            </div>
+            <p class="skill-desc" data-i18n="skills.groups.4.desc">
+              MQTT, sensor data, dashboards, alerting and logging. From the door project, which is the only place I have used them.
+            </p>
+            <div class="skill-bars">
+              <div class="skill-meter" data-progress="72"><div class="skill-meter-top"><span class="skill-label"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg><span data-i18n="skills.groups.4.tags.0">MQTT</span></span><span class="skill-pct">72%</span></div><div class="skill-bar"><div class="skill-progress" style="--pct: 72%"></div></div></div>
+              <div class="skill-meter" data-progress="70"><div class="skill-meter-top"><span class="skill-label"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg><span data-i18n="skills.groups.4.tags.1">Sensor data</span></span><span class="skill-pct">70%</span></div><div class="skill-bar"><div class="skill-progress" style="--pct: 70%"></div></div></div>
+              <div class="skill-meter" data-progress="74"><div class="skill-meter-top"><span class="skill-label"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M8 17V13M12 17V9M16 17V7"></path></svg><span data-i18n="skills.groups.4.tags.2">Dashboards</span></span><span class="skill-pct">74%</span></div><div class="skill-bar"><div class="skill-progress" style="--pct: 74%"></div></div></div>
+              <div class="skill-meter" data-progress="72"><div class="skill-meter-top"><span class="skill-label"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg><span data-i18n="skills.groups.4.tags.3">Alerting &amp; logging</span></span><span class="skill-pct">72%</span></div><div class="skill-bar"><div class="skill-progress" style="--pct: 72%"></div></div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Projects -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title" id="projects-title" data-i18n="projects.title">Projects</h2>
+          <div class="section-bar" aria-hidden="true"></div>
+          <p class="section-lead" data-i18n="projects.lead">
+            Three entries. Two are built, one is in design, and each one says which.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="glass-card project-card reveal">
+            <div class="project-accent-line" aria-hidden="true"></div>
+            <div class="project-top">
+              <div>
+                <h3 class="card-heading" data-i18n="projects.items.0.title">ENERWISE</h3>
+                <p class="project-meta" data-i18n="projects.items.0.meta">
+                  Building energy use, four people, NTI capstone, 2026, Jupyter Notebook.
+                </p>
+              </div>
+              <span class="status-pill status-built" data-i18n="projects.items.0.status">Built — deployment pending</span>
+            </div>
+            <p data-i18n="projects.items.0.p1">
+              I wrote the first version of this alone, before there was a team. Three others joined, I handed over the structure, and I stayed on the data: cleaning the readings, preprocessing them, and building the visualisations the presentation was built on. It is finished apart from deployment, which is still on my list.
+            </p>
+            <p data-i18n="projects.items.0.p2">
+              What stayed with me is how much of the answer was decided before any analysis ran. Every row you drop and every gap you fill changes the result, so those choices have to be written down.
+            </p>
+          </article>
+
+          <article class="glass-card project-card reveal">
+            <div class="project-accent-line" aria-hidden="true"></div>
+            <div class="project-top">
+              <div>
+                <h3 class="card-heading" data-i18n="projects.items.1.title">IoT door control over MQTT</h3>
+                <p class="project-meta" data-i18n="projects.items.1.meta">
+                  Three people, 2026, MQTT, HTML5.
+                </p>
+              </div>
+              <span class="status-pill status-built" data-i18n="projects.items.1.status">Built — localhost simulation, no hardware attached</span>
+            </div>
+            <p data-i18n="projects.items.1.p1">
+              One HTML5 page simulates a house door, another page is the dashboard app. They never talk to each other directly: both connect to an MQTT broker, the app publishes an open or close command, the door subscribes and acts on it, and the door publishes its own state back whenever it changes, so the dashboard shows what the door is actually doing rather than what was last asked of it. Every open, close and state change lands in the dashboard's alerts and logs.
+            </p>
+            <p data-i18n="projects.items.1.p2">
+              I built it with two classmates, and most of the work on both ends was mine.
+            </p>
+            <p data-i18n="projects.items.1.p3">
+              It runs on localhost as browser pages with no hardware attached. That is the honest limit of it: the next version is the same logic with a real lock and a controller board behind it.
+            </p>
+            <p data-i18n="projects.items.1.p4">
+              This one taught me the difference between a file and a feed. A file waits for you. A feed does not, and the first message that arrives out of order teaches you why streaming is its own discipline.
+            </p>
+          </article>
+
+          <article class="glass-card project-card reveal">
+            <div class="project-accent-line project-accent-line--muted" aria-hidden="true"></div>
+            <div class="project-top">
+              <div>
+                <h3 class="card-heading" data-i18n="projects.items.2.title">Academic advisor chatbot</h3>
+                <p class="project-meta" data-i18n="projects.items.2.meta">
+                  Graduation project, 2026 to 2027, in design.
+                </p>
+              </div>
+              <span class="status-pill status-design" data-i18n="projects.items.2.status">In design — not built</span>
+            </div>
+            <p data-i18n="projects.items.2.p1">
+              The idea: take the routine questions a faculty academic advisor answers all day, and let anyone get an answer without waiting for office hours. Right now it is a design. The problem statement and the use cases are being written, no stack is chosen, and nothing is built. I am leaving it on the page while it is unfinished because that is the honest state of it. When there is something to show, it gets the detail the other two have.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Testimonials -->
+    <section class="section" id="testimonials" aria-labelledby="testimonials-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title" id="testimonials-title" data-i18n="testimonials.title">What people I have worked with say</h2>
+          <div class="section-bar" aria-hidden="true"></div>
+        </div>
+
+        <div class="glass-card testimonials-intro reveal">
+          <p data-i18n="testimonials.p1">
+            Notes from people I have actually worked with. Each one is here because they sent it and said it could be shown.
+          </p>
+          <p data-i18n="testimonials.p2">
+            A card carries three things: the name the person sent, their rating out of 5, and what they wrote. The email address stays with me and never appears on the page.
+          </p>
+          <p data-i18n="testimonials.p3">
+            Right now there are no cards. Not a placeholder waiting for something flattering: nothing has come in yet. The form further down this page is where a note starts, and the first ones go up as I approve them.
+          </p>
+          <p data-i18n="testimonials.p4">
+            Until there are notes to read: every deliverable comes with a short note on what I did, what I changed, and what I could not do. If your data cannot support the question you are asking, you hear that before the work starts, not after.
+          </p>
+        </div>
+
+        <div class="empty-glass reveal" role="status" aria-live="polite">
+          <span class="icon-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </span>
+          <div>
+            <p class="empty-title" data-i18n="testimonials.emptyTitle">No published notes yet</p>
+            <p class="empty-text" data-i18n="testimonials.emptyText">
+              Approved notes from collaborators or clients will appear here with only their name, rating out of 5, and message.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Services -->
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title" id="services-title" data-i18n="services.title">Services</h2>
+          <div class="section-bar" aria-hidden="true"></div>
+          <p class="section-lead" data-i18n="services.lead">
+            Small analysis jobs. Each offer below says what you get back and how big a job it covers.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="glass-card service-card reveal">
+            <span class="icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+              </svg>
+            </span>
+            <h3 class="card-heading" data-i18n="services.items.0.title">Cleaning and preparation</h3>
+            <p data-i18n="services.items.0.body">
+              One dataset up to around 10,000 rows. You have a file that stopped being useful: duplicate rows, dates in three formats, blanks where a number should be. You get back a clean dataset and a note on every change I made, so you can defend the result later. Bigger or messier files are a different job; send me the file and I will tell you what is realistic.
+            </p>
+          </article>
+
+          <article class="glass-card service-card reveal">
+            <span class="icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+            </span>
+            <h3 class="card-heading" data-i18n="services.items.1.title">Exploratory analysis and a written report</h3>
+            <p data-i18n="services.items.1.body">
+              One dataset, up to five pages. A first proper look at data you already have: what is in it, what stands out, what it cannot tell you. The charts that support each point come with it.
+            </p>
+          </article>
+
+          <article class="glass-card service-card reveal">
+            <span class="icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <path d="M8 17V13M12 17V9M16 17V7"></path>
+              </svg>
+            </span>
+            <h3 class="card-heading" data-i18n="services.items.2.title">Charts and a simple dashboard</h3>
+            <p data-i18n="services.items.2.body">
+              A set of charts, or a dashboard that updates when the data does. Python, or a spreadsheet if that is where your team already works.
+            </p>
+          </article>
+
+          <article class="glass-card service-card reveal">
+            <span class="icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polygon points="12 7 15.5 10 14 14.5 10 14.5 8.5 10"></polygon>
+              </svg>
+            </span>
+            <h3 class="card-heading" data-i18n="services.items.3.title">Sports analysis</h3>
+            <p data-i18n="services.items.3.body">
+              A single match or a single player. Or a period: a month of matches, a season to date. Performance summaries, comparisons between players or periods, and visuals you can post or present.
+            </p>
+          </article>
+
+          <article class="glass-card service-card glass-card--wide glass-card--accent reveal">
+            <h3 class="card-heading" data-i18n="services.items.4.title">How a job runs</h3>
+            <p data-i18n="services.items.4.body">
+              You send the data or describe the problem. I tell you what is realistic and when you will have it, and if the data cannot support the question I say so at that point rather than at the end. One round of changes is included. Small cleaning jobs take a few days; anything bigger gets a schedule before I start.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Feedback -->
+    <section class="section" id="feedback" aria-labelledby="feedback-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title" id="feedback-title" data-i18n="feedback.title">Tell me how it went</h2>
+          <div class="section-bar" aria-hidden="true"></div>
+          <p class="section-lead" data-i18n="feedback.lead">
+            If we have worked together, this takes two minutes. Good and bad both welcome, and I would rather hear the bad one directly.
+          </p>
+        </div>
+
+        <div class="glass-card form-card reveal">
+          <form id="feedback-form" class="feedback-form" novalidate>
+            <div class="form-row-two">
+              <div class="form-field">
+                <label for="feedback-name" data-i18n="feedback.fields.nameLabel">Your name</label>
+                <input
+                  type="text"
+                  id="feedback-name"
+                  name="name"
+                  autocomplete="name"
+                  required
+                  placeholder="Your name"
+                  data-i18n-placeholder="feedback.fields.namePlaceholder"
+                >
+              </div>
+
+              <div class="form-field">
+                <label for="feedback-email" data-i18n="feedback.fields.emailLabel">Your email, so I can reply</label>
+                <input
+                  type="email"
+                  id="feedback-email"
+                  name="email"
+                  autocomplete="email"
+                  required
+                  placeholder="name@example.com"
+                  data-i18n-placeholder="feedback.fields.emailPlaceholder"
+                >
+              </div>
+            </div>
+
+            <fieldset class="form-field rating-fieldset">
+              <legend data-i18n="feedback.fields.ratingLabel">Your rating out of 5</legend>
+              <p class="field-hint" id="rating-hint" data-i18n="feedback.fields.ratingHint">
+                1 means “not what I needed” and 5 means “exactly what I needed”.
+              </p>
+              <div class="rating-options" role="radiogroup" aria-describedby="rating-hint">
+                <label class="rating-option">
+                  <input type="radio" name="rating" value="1">
+                  <span>1</span>
+                </label>
+                <label class="rating-option">
+                  <input type="radio" name="rating" value="2">
+                  <span>2</span>
+                </label>
+                <label class="rating-option">
+                  <input type="radio" name="rating" value="3">
+                  <span>3</span>
+                </label>
+                <label class="rating-option">
+                  <input type="radio" name="rating" value="4">
+                  <span>4</span>
+                </label>
+                <label class="rating-option">
+                  <input type="radio" name="rating" value="5">
+                  <span>5</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="form-field">
+              <label for="feedback-words" data-i18n="feedback.fields.wordsLabel">
+                Your words: what the work was, what worked, what you would change
+              </label>
+              <textarea
+                id="feedback-words"
+                name="words"
+                rows="4"
+                required
+                placeholder="What we worked on, what went well, and what you would change"
+                data-i18n-placeholder="feedback.fields.wordsPlaceholder"
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-gradient">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+                <span data-i18n="feedback.submit">Send it</span>
+              </button>
+            </div>
+
+            <div id="feedback-status" class="form-status" role="status" aria-live="polite" hidden></div>
+          </form>
+
+          <p class="feedback-note" data-i18n="feedback.afterNote">
+            What happens after you send it: it lands in my inbox and I read it. I am the one who decides which notes go up on this page, so yours appears only if I approve it, and only with the name you put in the form. Your email is never shown.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Get in touch -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title" id="contact-title" data-i18n="contact.title">Get in touch</h2>
+          <div class="section-bar" aria-hidden="true"></div>
+          <p class="section-lead" data-i18n="contact.lead">
+            Email is the fastest way to reach me and I answer within a day. A dataset that needs a proper look, a role you think I would fit, a question about anything on this page: that address reaches me.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="glass-card reveal">
+            <ul class="contact-list">
+              <li class="contact-item">
+                <span class="icon-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </span>
+                <div>
+                  <span class="contact-label" data-i18n="contact.emailLabel">Email</span>
+                  <a class="contact-value" href="mailto:mohaitham23@gmail.com" dir="ltr">mohaitham23@gmail.com</a>
+                </div>
+              </li>
+
+              <li class="contact-item">
+                <span class="icon-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+                  </svg>
+                </span>
+                <div>
+                  <span class="contact-label" data-i18n="contact.linkedinLabel">LinkedIn</span>
+                  <a class="contact-value" href="https://www.linkedin.com/in/mohameddhaitham" target="_blank" rel="noopener noreferrer" dir="ltr">www.linkedin.com/in/mohameddhaitham</a>
+                </div>
+              </li>
+
+              <li class="contact-item">
+                <span class="icon-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                    <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"></path>
+                  </svg>
+                </span>
+                <div>
+                  <span class="contact-label" data-i18n="contact.githubLabel">GitHub</span>
+                  <a class="contact-value" href="https://github.com/mohaitham23" target="_blank" rel="noopener noreferrer" dir="ltr">github.com/mohaitham23</a>
+                </div>
+              </li>
+
+              <li class="contact-item">
+                <span class="icon-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </span>
+                <div>
+                  <span class="contact-label" data-i18n="contact.locationLabel">Location</span>
+                  <span class="contact-value" data-i18n="contact.locationValue">Zagazig, Sharqia, Egypt</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="glass-card contact-aside reveal">
+            <p data-i18n="contact.p1">
+              I am looking for internships and junior data roles now, and I take freelance analysis work alongside them.
+            </p>
+            <p data-i18n="contact.p2">
+              If you would rather not write an email, the feedback form above reaches the same inbox.
+            </p>
+            <a class="btn btn-gradient" href="mailto:mohaitham23@gmail.com">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <span data-i18n="contact.emailCta">Email Mohamed</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy" data-i18n="footer.copy">Mohamed Haitham — Zagazig, Sharqia, Egypt</p>
+      <a class="footer-top" href="#home">
+        <span data-i18n="footer.backToTop">Back to top</span>
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m18 15-6-6-6 6"></path>
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
