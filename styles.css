@@ -1571,3 +1571,28 @@ html.reveal-ready .reveal:not(.is-visible) {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* --- Scroll polish: progress bar + staggered reveal --- */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--grad-a), var(--grad-b));
+  box-shadow: 0 0 14px var(--ring-glow);
+  z-index: 999;
+  pointer-events: none;
+  will-change: transform;
+}
+
+html.reveal-ready .reveal.is-visible {
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress { display: none; }
+  html.reveal-ready .reveal.is-visible { transition-delay: 0ms; }
+}
