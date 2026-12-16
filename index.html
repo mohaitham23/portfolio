@@ -532,14 +532,22 @@
                   Building energy use, four people, NTI capstone, 2026, Jupyter Notebook.
                 </p>
               </div>
-              <span class="status-pill status-built" data-i18n="projects.items.0.status">Built — deployment pending</span>
+              <span class="status-pill status-built status-live" data-i18n="projects.items.0.status">Live — deployed demo</span>
             </div>
             <p data-i18n="projects.items.0.p1">
-              I wrote the first version of this alone, before there was a team. Three others joined, I handed over the structure, and I stayed on the data: cleaning the readings, preprocessing them, and building the visualisations the presentation was built on. It is finished apart from deployment, which is still on my list.
+              I wrote the first version of this alone, before there was a team. Three others joined, I handed over the structure, and I stayed on the data: cleaning the readings, preprocessing them, and building the visualisations the presentation was built on. It is finished and running at the demo below.
             </p>
             <p data-i18n="projects.items.0.p2">
               What stayed with me is how much of the answer was decided before any analysis ran. Every row you drop and every gap you fill changes the result, so those choices have to be written down.
             </p>
+            <p>
+              <a class="btn btn-glass" href="https://enerwise.fastapicloud.dev/" target="_blank" rel="noopener noreferrer" data-i18n="projects.items.0.link">Live demo: enerwise.fastapicloud.dev</a>
+            </p>
+            <div class="shots">
+              <a class="cert-thumb" href="assets/enerwise-overview.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/enerwise-overview.jpg" alt="ENERWISE overview: consumption, anomalies and forecasts" width="1440" height="900" loading="lazy"></a>
+              <a class="cert-thumb" href="assets/enerwise-alerts.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/enerwise-alerts.jpg" alt="ENERWISE anomaly alerts" width="1440" height="900" loading="lazy"></a>
+              <a class="cert-thumb" href="assets/enerwise-forecasts.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/enerwise-forecasts.jpg" alt="ENERWISE forecasts" width="1440" height="900" loading="lazy"></a>
+            </div>
           </article>
 
           <article class="glass-card project-card reveal">
@@ -551,7 +559,7 @@
                   Three people, 2026, MQTT, HTML5.
                 </p>
               </div>
-              <span class="status-pill status-built" data-i18n="projects.items.1.status">Built — localhost simulation, no hardware attached</span>
+              <span class="status-pill status-built status-live" data-i18n="projects.items.1.status">Live — running demo, no hardware attached</span>
             </div>
             <p data-i18n="projects.items.1.p1">
               One HTML5 page simulates a house door, another page is the dashboard app. They never talk to each other directly: both connect to an MQTT broker, the app publishes an open or close command, the door subscribes and acts on it, and the door publishes its own state back whenever it changes, so the dashboard shows what the door is actually doing rather than what was last asked of it. Every open, close and state change lands in the dashboard's alerts and logs.
@@ -560,11 +568,19 @@
               I built it with two classmates, and most of the work on both ends was mine.
             </p>
             <p data-i18n="projects.items.1.p3">
-              It runs on localhost as browser pages with no hardware attached. That is the honest limit of it: the next version is the same logic with a real lock and a controller board behind it.
+              It runs in the browser on a real MQTT broker, with no hardware attached. That is the honest limit of it: the next version is the same logic with a real lock and a controller board behind it.
             </p>
             <p data-i18n="projects.items.1.p4">
               This one taught me the difference between a file and a feed. A file waits for you. A feed does not, and the first message that arrives out of order teaches you why streaming is its own discipline.
             </p>
+            <p>
+              <a class="btn btn-glass" href="https://mohaitham23.github.io/iot-door-demo/" target="_blank" rel="noopener noreferrer" data-i18n="projects.items.1.link">Live demo: mohaitham23.github.io/iot-door-demo</a>
+            </p>
+            <div class="shots">
+              <a class="cert-thumb" href="assets/iot-door-controller.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/iot-door-controller.jpg" alt="Door dashboard: controller with door state and MQTT link" width="1440" height="762" loading="lazy"></a>
+              <a class="cert-thumb" href="assets/iot-door-simulator.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/iot-door-simulator.jpg" alt="Door simulator with open, close and forced-entry scenarios" width="1268" height="800" loading="lazy"></a>
+              <a class="cert-thumb" href="assets/iot-door-logs.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/iot-door-logs.jpg" alt="Alerts and logs with timestamps" width="1440" height="742" loading="lazy"></a>
+            </div>
           </article>
 
           <article class="glass-card project-card reveal">

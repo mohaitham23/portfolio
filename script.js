@@ -199,19 +199,21 @@
         items: [
           {
             title: "ENERWISE",
-            status: "Built — deployment pending",
+            status: "Live — deployed demo",
             meta: "Building energy use, four people, NTI capstone, 2026, Jupyter Notebook.",
-            p1: "I wrote the first version of this alone, before there was a team. Three others joined, I handed over the structure, and I stayed on the data: cleaning the readings, preprocessing them, and building the visualisations the presentation was built on. It is finished apart from deployment, which is still on my list.",
-            p2: "What stayed with me is how much of the answer was decided before any analysis ran. Every row you drop and every gap you fill changes the result, so those choices have to be written down."
+            p1: "I wrote the first version of this alone, before there was a team. Three others joined, I handed over the structure, and I stayed on the data: cleaning the readings, preprocessing them, and building the visualisations the presentation was built on. It is finished and running at the demo below.",
+            p2: "What stayed with me is how much of the answer was decided before any analysis ran. Every row you drop and every gap you fill changes the result, so those choices have to be written down.",
+            link: "Live demo: enerwise.fastapicloud.dev"
           },
           {
             title: "IoT door control over MQTT",
-            status: "Built — localhost simulation, no hardware attached",
+            status: "Live — running demo, no hardware attached",
             meta: "Three people, 2026, MQTT, HTML5.",
             p1: "One HTML5 page simulates a house door, another page is the dashboard app. They never talk to each other directly: both connect to an MQTT broker, the app publishes an open or close command, the door subscribes and acts on it, and the door publishes its own state back whenever it changes, so the dashboard shows what the door is actually doing rather than what was last asked of it. Every open, close and state change lands in the dashboard's alerts and logs.",
             p2: "I built it with two classmates, and most of the work on both ends was mine.",
-            p3: "It runs on localhost as browser pages with no hardware attached. That is the honest limit of it: the next version is the same logic with a real lock and a controller board behind it.",
-            p4: "This one taught me the difference between a file and a feed. A file waits for you. A feed does not, and the first message that arrives out of order teaches you why streaming is its own discipline."
+            p3: "It runs in the browser on a real MQTT broker, with no hardware attached. That is the honest limit of it: the next version is the same logic with a real lock and a controller board behind it.",
+            p4: "This one taught me the difference between a file and a feed. A file waits for you. A feed does not, and the first message that arrives out of order teaches you why streaming is its own discipline.",
+            link: "Live demo: mohaitham23.github.io/iot-door-demo"
           },
           {
             title: "Academic advisor chatbot",
@@ -486,19 +488,21 @@
         items: [
           {
             title: "ENERWISE",
-            status: "مكتمل البناء — بانتظار النشر",
+            status: "حي — نسخة منشورة",
             meta: "استهلاك الطاقة في المباني، أربعة أشخاص، مشروع تخرج NTI، 2026، Jupyter Notebook.",
-            p1: "كتبت النسخة الأولى من هذا المشروع بمفردي قبل تشكّل الفريق. ثم انضم ثلاثة آخرون، فسلمت البنية العامة للفريق وبقيت مسؤولًا عن جانب البيانات: تنظيف القراءات، ومعالجتها، وبناء الرسوم البيانية التي استند إليها العرض التقديمي. المشروع مكتمل باستثناء النشر، وهو ما زال على قائمتي.",
-            p2: "ما بقي معي من هذه التجربة هو مقدار ما يُحسم من الإجابة قبل أن يبدأ أي تحليل. كل صف تحذفه وكل فجوة تملؤها تغيّر النتيجة، ولذلك يجب تدوين تلك القرارات بوضوح."
+            p1: "كتبت النسخة الأولى من هذا المشروع بمفردي قبل تشكّل الفريق. ثم انضم ثلاثة آخرون، فسلمت البنية العامة للفريق وبقيت مسؤولًا عن جانب البيانات: تنظيف القراءات، ومعالجتها، وبناء الرسوم البيانية التي استند إليها العرض التقديمي. المشروع مكتمل ويعمل الآن في النسخة التجريبية أدناه.",
+            p2: "ما بقي معي من هذه التجربة هو مقدار ما يُحسم من الإجابة قبل أن يبدأ أي تحليل. كل صف تحذفه وكل فجوة تملؤها تغيّر النتيجة، ولذلك يجب تدوين تلك القرارات بوضوح.",
+            link: "نسخة تجريبية مباشرة: enerwise.fastapicloud.dev"
           },
           {
             title: "التحكم في باب عبر MQTT (IoT)",
-            status: "مكتمل البناء — محاكاة محلية بدون عتاد مادي",
+            status: "حي — نسخة تعمل بدون عتاد مادي",
             meta: "ثلاثة أشخاص، 2026، MQTT، HTML5.",
             p1: "صفحة HTML5 تحاكي باب منزل، وصفحة أخرى تمثل تطبيق لوحة التحكم. لا تتواصل الصفحتان مباشرةً أبدًا: كلتاهما تتصلان بوسيط MQTT، فيرسل التطبيق أمر الفتح أو الإغلاق، ويشترك الباب في الأمر وينفذه، ثم ينشر الباب حالته الفعلية كلما تغيّرت، بحيث تعرض لوحة التحكم ما يفعله الباب حقًا لا آخر ما طُلب منه فقط. وكل عملية فتح أو إغلاق أو تغيّر في الحالة تُسجَّل في تنبيهات وسجلات اللوحة.",
             p2: "بنيت المشروع مع زميلين، وكان معظم العمل في الطرفين من نصيبي.",
-            p3: "يعمل المشروع محليًا على localhost كصفحات متصفح بدون أي أجهزة فعلية متصلة. هذا هو حدّه الصادق: النسخة التالية تعتمد نفس المنطق لكن مع قفل حقيقي ولوحة تحكم مادية.",
-            p4: "علمني هذا المشروع الفرق بين الملف الثابت وتدفق البيانات المباشر. الملف ينتظرك، أما التدفق فلا ينتظر، وأول رسالة تصل خارج الترتيب تعلّمك لماذا تُعد معالجة البث الحي مجالًا قائمًا بذاته."
+            p3: "يعمل المشروع في المتصفح عبر وسيط MQTT حقيقي، بدون أي أجهزة فعلية متصلة. هذا هو حدّه الصادق: النسخة التالية تعتمد نفس المنطق لكن مع قفل حقيقي ولوحة تحكم مادية.",
+            p4: "علمني هذا المشروع الفرق بين الملف الثابت وتدفق البيانات المباشر. الملف ينتظرك، أما التدفق فلا ينتظر، وأول رسالة تصل خارج الترتيب تعلّمك لماذا تُعد معالجة البث الحي مجالًا قائمًا بذاته.",
+            link: "نسخة تجريبية مباشرة: mohaitham23.github.io/iot-door-demo"
           },
           {
             title: "روبوت محادثة للإرشاد الأكاديمي",
